@@ -10,7 +10,7 @@ export default function Layout({ children }) {
     <div className="app">
       {!isInitialPage && (
         <header className="header">
-          <h1>Projeto  TV </h1>
+          <h1>TV de Tubo </h1>
           <div className="auth-buttons">
             <Show when="signed-out">
               <SignInButton mode="modal">
