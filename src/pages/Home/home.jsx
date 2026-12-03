@@ -268,16 +268,18 @@ export default function Home() {
 
           {currentVideo && (
             <div className="tv-set">
-              <iframe
-                ref={iframeRef}
-                key={currentVideo.youtube_id}
-                className="tv-video"
-                src={`https://www.youtube.com/embed/${currentVideo.youtube_id}?autoplay=${tvLigada ? 1 : 0}&mute=0&controls=0&rel=0&fs=0&modestbranding=1&start=${currentVideo.segundo_atual}`}
-                title="TV"
-                frameBorder="0"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
+              <div className="tv-screen">
+                <iframe
+                  ref={iframeRef}
+                  key={currentVideo.youtube_id}
+                  className="tv-video"
+                  src={`https://www.youtube.com/embed/${currentVideo.youtube_id}?autoplay=${tvLigada ? 1 : 0}&mute=0&controls=0&rel=0&fs=0&cc_load_policy=0&start=${currentVideo.segundo_atual}`}
+                  title="TV"
+                  frameBorder="0"
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
               <img className="tv-frame" src={tvTubo} alt="" aria-hidden="true" />
 
               {tvLigada && (
