@@ -153,6 +153,44 @@ button {
   width: min(100vw, calc(100vh * 1.7768));
 }
 
+.home-player:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  background: #000;
+}
+
+.home-player:-webkit-full-screen .tv-set {
+  width: min(100vw, calc(100vh * 1.7768));
+}
+
+.home-player--fallback-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.home-player--fallback-fullscreen .tv-set {
+  width: min(100vw, calc(100vh * 1.7768));
+}
+
+@supports (height: 100dvh) {
+  .home-player--fallback-fullscreen {
+    height: 100dvh;
+  }
+
+  .home-player--fallback-fullscreen .tv-set {
+    width: min(100vw, calc(100dvh * 1.7768));
+  }
+}
+
 /* CHANNELS */
 
 .home-channels {

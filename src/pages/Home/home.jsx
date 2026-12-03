@@ -16,6 +16,7 @@ export default function Home() {
   const [error, setError] = useState(null)
   const [tvLigada] = useState(searchParams.get('autoplay') === 'true')
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false)
 
   const timeoutRef = useRef(null)
   const iframeRef = useRef(null)
@@ -140,7 +141,14 @@ export default function Home() {
   // Detectar mudanças de fullscreen
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement)
+      setIsFullscreen(
+        !!(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement
+        )
+      )
     }
 
     document.addEventListener('fullscreenchange', handleFullscreenChange)
@@ -156,31 +164,65 @@ export default function Home() {
     }
   }, [])
 
-  // Alternar tela cheia
-  const alternarTelaCheia = () => {
-    if (isFullscreen) {
-      if (document.exitFullscreen) {
-        document.exitFullscreen()
-      } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen()
-      } else if (document.mozCancelFullScreen) {
-        document.mozCancelFullScreen()
-      } else if (document.msExitFullscreen) {
-        document.msExitFullscreen()
-      }
-    } else {
-      const container = playerContainerRef.current
-      if (!container) return
+  useEffect(() => {
+    if (!isFallbackFullscreen) return
 
-      if (container.requestFullscreen) {
-        container.requestFullscreen()
-      } else if (container.webkitRequestFullscreen) {
-        container.webkitRequestFullscreen()
-      } else if (container.mozRequestFullScreen) {
-        container.mozRequestFullScreen()
-      } else if (container.msRequestFullscreen) {
-        container.msRequestFullscreen()
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsFallbackFullscreen(false)
       }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isFallbackFullscreen])
+
+  // Alternar tela cheia
+  const alternarTelaCheia = async () => {
+    if (isFallbackFullscreen) {
+      setIsFallbackFullscreen(false)
+      return
+    }
+
+    if (isFullscreen) {
+      const exitFullscreen =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.mozCancelFullScreen ||
+        document.msExitFullscreen
+
+      if (exitFullscreen) {
+        await exitFullscreen.call(document)
+      }
+      return
+    }
+
+    const container = playerContainerRef.current
+    if (!container) return
+
+    const requestFullscreen =
+      container.requestFullscreen ||
+      container.webkitRequestFullscreen ||
+      container.mozRequestFullScreen ||
+      container.msRequestFullscreen
+
+    if (!requestFullscreen) {
+      setIsFallbackFullscreen(true)
+      return
+    }
+
+    try {
+      await requestFullscreen.call(container)
+    } catch (err) {
+      console.warn('Tela cheia nativa indisponível; usando modo imersivo.', err)
+      setIsFallbackFullscreen(true)
     }
   }
 
@@ -208,7 +250,10 @@ export default function Home() {
         </section>
 
         {/* Player */}
-        <div className="home-player" ref={playerContainerRef}>
+        <div
+          className={`home-player${isFallbackFullscreen ? ' home-player--fallback-fullscreen' : ''}`}
+          ref={playerContainerRef}
+        >
 
           {loading && (
             <div style={{ color: '#fff', padding: '20px' }}>
@@ -257,7 +302,7 @@ export default function Home() {
                     gap: '6px'
                   }}
                 >
-                  {isFullscreen ? '⛶ Sair' : '⛶ Tela cheia'}
+                  {isFullscreen || isFallbackFullscreen ? '⛶ Sair' : '⛶ Tela cheia'}
                 </button>
               )}
             </div>
