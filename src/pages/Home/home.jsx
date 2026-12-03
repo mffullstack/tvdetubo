@@ -105,7 +105,7 @@ export default function Home() {
   // Bloquear seek no player
   useEffect(() => {
     const container = playerContainerRef.current
-    if (!container) return
+    if (!container || isFullscreen || isFallbackFullscreen) return
 
     // Criar overlay que bloqueia clicks na barra de progresso
     const overlay = document.createElement('div')
@@ -118,7 +118,6 @@ export default function Home() {
     overlay.style.zIndex = '100'
     overlay.title = 'Não é permitido avançar a programação'
 
-    container.style.position = 'relative'
     container.appendChild(overlay)
 
     // Bloquear mouse wheel para zoom/scroll
@@ -136,7 +135,7 @@ export default function Home() {
         container.removeChild(overlay)
       }
     }
-  }, [currentVideo])
+  }, [currentVideo, isFullscreen, isFallbackFullscreen])
 
   // Detectar mudanças de fullscreen
   useEffect(() => {
