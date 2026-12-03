@@ -75,7 +75,7 @@ export default function InitialPage() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="#inicio">
-            TV<span>TOON</span><i />
+            TV<span>DE TUBO</span><i />
           </a>
 
           <nav className="main-nav">
@@ -229,7 +229,7 @@ export default function InitialPage() {
               </h2>
 
               <p>
-                TVToon recria a magia daqueles tempos em que voce ligava a TV e nao sabia exatamente o que ia encontrar. Com multiplos canais tematicos, programacao continua 24 horas e uma grade que muda a cada momento, voce nunca sabe qual sera seu proximo descobrimento. E TV de verdade, mas no seu tempo.
+                TV DE TUBO recria a magia daqueles tempos em que voce ligava a TV e nao sabia exatamente o que ia encontrar. Com multiplos canais tematicos, programacao continua 24 horas e uma grade que muda a cada momento, voce nunca sabe qual sera seu proximo descobrimento. E TV de verdade, mas no seu tempo.
               </p>
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function InitialPage() {
               </div>
 
               <p>
-                TVToon oferece tudo que voce precisa para reviver aquela magia da TV classica, mas com a flexibilidade do streaming moderno.
+                TV DE TUBO oferece tudo que voce precisa para reviver aquela magia da TV classica, mas com a flexibilidade do streaming moderno.
               </p>
             </div>
 
@@ -411,7 +411,7 @@ export default function InitialPage() {
             </SignUpButton>
           </div>
 
-          <div className="final-cta__graphic">TVTOON</div>
+          <div className="final-cta__graphic">TV DE TUBO</div>
         </section>
       </main>
 
@@ -419,7 +419,7 @@ export default function InitialPage() {
         <div className="container site-footer__top">
           <div className="footer-brand">
             <a className="brand" href="#inicio">
-              TV<span>TOON</span><i />
+              TV<span> DE TUBO</span><i />
             </a>
 
             <p>
@@ -439,7 +439,7 @@ export default function InitialPage() {
           <span>
             © {new Date().getFullYear()} TVToon. Revivendo classicos da TV.
           </span>
-          <span>Projeto de streaming nostalgico.</span>
+          <span>Projeto pessoal, sem fins lucrativos - somente para estudos.</span>
         </div>
       </footer>
     </div>
