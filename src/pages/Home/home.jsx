@@ -1,12 +1,10 @@
 
 import { useState, useEffect, useRef } from 'react'
-import { useUser } from '@clerk/react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import tvTubo from '../../telasprototipadas/tvtubo/tvtubo.png'
 import './home.css'
 
 export default function Home() {
-  const { user } = useUser()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
