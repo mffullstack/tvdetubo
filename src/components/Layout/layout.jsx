@@ -1,5 +1,5 @@
-import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/react'
 import { useLocation } from 'react-router-dom'
+import { AuthControls } from '../../auth/auth'
 import './layout.css'
 
 export default function Layout({ children }) {
@@ -10,20 +10,8 @@ export default function Layout({ children }) {
     <div className="app">
       {!isInitialPage && (
         <header className="header">
-          <h1>TV de Tubo </h1>
-          <div className="auth-buttons">
-            <Show when="signed-out">
-              <SignInButton mode="modal">
-                <button className="btn-auth">Login</button>
-              </SignInButton>
-              <SignUpButton mode="modal">
-                <button className="btn-auth btn-signup">Registrar</button>
-              </SignUpButton>
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
-          </div>
+          <h1>Projeto  TV </h1>
+          <AuthControls />
         </header>
       )}
 
