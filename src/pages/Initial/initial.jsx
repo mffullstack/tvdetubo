@@ -11,23 +11,23 @@ const features = [
     tag: 'MULTIPLOS CANAIS',
     title: 'Troque de canal quando quiser',
     description:
-      'Acesse diversos canais tematicos com programacoes dos anos 80 e 90. Filmes classicos, desenhos inesqueciveis e series que marcaram geracoes.',
+      'Acesse diversos canais temáticos com programações dos anos 80 e 90. Filmes clássicos, desenhos inesquecíveis e séries que marcaram gerações.',
   },
   {
     number: '02',
     icon: '🔴',
-    tag: 'PROGRAMACAO 24H',
+    tag: 'PROGRAMAÇÃO 24H',
     title: 'TV ligada o tempo todo',
     description:
-      'Como uma TV de verdade, a programacao passa continuamente. Escolha que horario deseja assistir e veja o que esta passando naquele momento.',
+      'Como uma TV de verdade, a programação passa continuamente. Escolha que horário deseja assistir e veja o que esta passando naquele momento.',
   },
   {
     number: '03',
     icon: '⏰',
-    tag: 'GRADES HORARIAS',
+    tag: 'GRADES HORÁRIAS',
     title: 'Consulte o que vem a seguir',
     description:
-      'Veja a grade completa de cada canal, descubra o que esta passando agora e reserve seus programas favoritos para nao perder nada.',
+      'Veja a grade completa de cada canal, descubra o que está passando agora  para nao perder nada.',
   },
 ]
 
@@ -40,17 +40,17 @@ const channels = [
   {
     name: 'AVENTURA & FICCAO',
     emoji: '🚀',
-    highlight: 'Series: Jornada nas Estrelas, Arquivo X',
+    highlight: 'Séries: Jornada nas Estrelas, Arquivo X',
   },
   {
     name: 'DRAMA & ROMANCE',
     emoji: '💔',
-    highlight: 'Classicos: Rainha Margot, Titanic',
+    highlight: 'Clássicos: Rainha Margot, Titanic',
   },
   {
-    name: 'COMEDIA & HUMOR',
+    name: 'COMÉDIA & HUMOR',
     emoji: '😂',
-    highlight: 'Classicos: Os Simpsons, Seinfeld',
+    highlight: 'Classicos: Hanna Barbera',
   },
 ]
 
@@ -75,7 +75,7 @@ export default function InitialPage() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="#inicio">
-            TV<span>TOON</span><i />
+            TV<span>DE TUBO</span><i />
           </a>
 
           <nav className="main-nav">
@@ -106,7 +106,7 @@ export default function InitialPage() {
             <div className="hero__copy">
               <div className="eyebrow">
                 <span className="eyebrow__dot" />
-                REVIVA A TV QUE VOCE AMAVA
+                REVIVA A TV QUE VOCÊ AMAVA
               </div>
 
               <h1>
@@ -115,7 +115,7 @@ export default function InitialPage() {
               </h1>
 
               <p className="hero__description">
-                TVToon eh uma plataforma de TV digital que traz de volta aquela sensacao nostalgica de ligar a televisao sem saber o que vai passar. Multiplos canais, programacao 24 horas, e aquele conforto de rever seus desenhos, filmes e series favoritos.
+                TV de Tubo é uma plataforma de TV digital que traz de volta aquela sensação nostalgica de ligar a televisão sem saber o que vai passar. Multiplos canais, programação 24 horas, e aquele conforto de rever seus desenhos, filmes e series favoritos.
               </p>
 
               <div className="hero__actions">
@@ -142,7 +142,7 @@ export default function InitialPage() {
             <div className="hero-preview">
               <div className="preview-topbar">
                 <div className="preview-brand">
-                  TV<span>TOON</span>
+                  TV<span>DE TUBO</span>
                 </div>
 
                 <div className="preview-live">
@@ -177,7 +177,7 @@ export default function InitialPage() {
                 <div className="program-actions">
                   <span>▶ Assistir Agora</span>
                   <span>+ Adicionar aos Favoritos</span>
-                  <span>📅 Proximas Exibicoes</span>
+                  <span>📅 Próximas Exibições/span>
                 </div>
               </article>
 
@@ -186,7 +186,7 @@ export default function InitialPage() {
                   <div className="program-icon">⚡</div>
                   <div className="program-info">
                     <strong>ThunderCats</strong>
-                    <span>Proximo - 20:00</span>
+                    <span>Próximo - 20:00</span>
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ export default function InitialPage() {
               </article>
 
               <div className="preview-bottom">
-                <span>PROXIMOS PROGRAMAS</span>
+                <span>PRÓXIMOS PROGRAMAS</span>
                 <span className="preview-bars">
                   <i /><i /><i /><i /><i /><i /><i />
                 </span>
@@ -225,11 +225,11 @@ export default function InitialPage() {
             <div className="intro-content">
               <h2>
                 Lembrada aquela sensacao de ligar a TV?{' '}
-                <span>Agora em forma de streaming.</span>
+                <span>Agora em forma analógica.</span>
               </h2>
 
               <p>
-                TVToon recria a magia daqueles tempos em que voce ligava a TV e nao sabia exatamente o que ia encontrar. Com multiplos canais tematicos, programacao continua 24 horas e uma grade que muda a cada momento, voce nunca sabe qual sera seu proximo descobrimento. E TV de verdade, mas no seu tempo.
+                TV de Tubo recria a magia daqueles tempos em que você ligava a TV e não sabia exatamente o que ia encontrar. Com multiplos canais temáticos, programação contínua 24 horas e uma grade que muda a cada momento, você nunca sabe qual será seu próximo descobrimento. TV de verdade, mas no seu tempo.
               </p>
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function InitialPage() {
               </div>
 
               <p>
-                TVToon oferece tudo que voce precisa para reviver aquela magia da TV classica, mas com a flexibilidade do streaming moderno.
+                TV de Tubo oferece tudo que você precisa para reviver aquela magia da TV clássica, mas com a flexibilidade moderna.
               </p>
             </div>
 
@@ -297,7 +297,7 @@ export default function InitialPage() {
               </h2>
 
               <p>
-                De desenhos animados classicos a series de ficcao cientifica, filmes de acao e dramas inesqueciveis. Todos os seus favoritos dos anos 80 e 90 em um so lugar, com programacao continua que nunca para.
+                De desenhos animados clássicos a séries de ficção científica, filmes de ação e dramas inesquecíveis. Todos os seus favoritos dos anos 80 e 90 em um so lugar, com programação contínua que nunca para.
               </p>
 
               <AuthAction type="sign-up">
@@ -335,13 +335,13 @@ export default function InitialPage() {
             <div className="ratings-art">
               <div className="rating-sheet">
                 <span className="rating-sheet__eyebrow">
-                  CLASSICO AGORA
+                  CLÁSSICO AGORA
                 </span>
 
                 <div className="rating-sheet__title">
-                  THE SIMPSONS
+                  OS FLINSTONES
                   <br />
-                  SEASON 5
+                  TEMPORADA 1
                 </div>
 
                 <div className="rating-sheet__score">
@@ -356,7 +356,7 @@ export default function InitialPage() {
 
                 <div className="rating-sheet__meta">
                   <span>NOSTALGIA PURA</span>
-                  <span>90s - COMEDIA</span>
+                  <span>90s - COMÉDIA</span>
                 </div>
               </div>
 
@@ -376,12 +376,12 @@ export default function InitialPage() {
               </h2>
 
               <p>
-                Reviva seus programas favoritos com qualidade digital. De He-Man a Arquivo X, de Rainha Margot a Jornada nas Estrelas. Todos os classicos que marcaram geracoes, agora com um clique.
+                Reviva seus programas favoritos com qualidade digital. De He-Man a Arquivo X, de Rainha Margot a Jornada nas Estrelas. Todos os clássicos que marcaram gerações, agora com um clique.
               </p>
 
               <ul className="check-list">
                 <li><span>✓</span> Acervo completo dos anos 80 e 90</li>
-                <li><span>✓</span> Programacao 24 horas sem parar</li>
+                <li><span>✓</span> Programação 24 horas sem parar</li>
                 <li><span>✓</span> Multiplos canais tematicos</li>
               </ul>
             </div>
@@ -397,7 +397,7 @@ export default function InitialPage() {
             <h2>
               A TV dos seus melhores momentos
               <br />
-              <span>esta aqui esperando por voce.</span>
+              <span>esta aqui esperando por você.</span>
             </h2>
 
             <p>
@@ -411,7 +411,7 @@ export default function InitialPage() {
             </AuthAction>
           </div>
 
-          <div className="final-cta__graphic">TVTOON</div>
+          <div className="final-cta__graphic">TV DE TUBO</div>
         </section>
       </main>
 
@@ -419,11 +419,11 @@ export default function InitialPage() {
         <div className="container site-footer__top">
           <div className="footer-brand">
             <a className="brand" href="#inicio">
-              TV<span>TOON</span><i />
+              TV<span>DE TUBO</span><i />
             </a>
 
             <p>
-              Reviva a magia da TV analogica em era digital. Programacao 24 horas de programas, filmes e series classicas dos anos 80 e 90.
+              Reviva a magia da TV analÓgica em era digital. Programação 24 horas, filmes e séries clássicas dos anos 80 e 90.
             </p>
           </div>
 
@@ -437,7 +437,7 @@ export default function InitialPage() {
 
         <div className="container site-footer__bottom">
           <span>
-            © {new Date().getFullYear()} TVToon. Revivendo classicos da TV.
+            © {new Date().getFullYear()} TV de Tubo. Revivendo classicos da TV.
           </span>
           <span>Projeto de streaming nostalgico.</span>
         </div>
