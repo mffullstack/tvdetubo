@@ -1,20 +1,20 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useUser } from '@clerk/react'
+import { useAuthentication } from '../../auth/auth'
 import './canals.css'
 
 export default function CanalsPage() {
-  const { user, isLoaded } = useUser()
+  const { user, isLoaded, enabled } = useAuthentication()
   const navigate = useNavigate()
   const [canaisData, setCanaisData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (isLoaded && !user) {
+    if (enabled && isLoaded && !user) {
       navigate('/', { replace: true })
     }
-  }, [isLoaded, user, navigate])
+  }, [enabled, isLoaded, user, navigate])
 
   useEffect(() => {
     const fetchCanals = async () => {
@@ -41,9 +41,11 @@ export default function CanalsPage() {
     fetchCanals()
   }, [])
 
-  if (!isLoaded) {
+  if (enabled && !isLoaded) {
     return <div className="canals-loading">Carregando...</div>
   }
+
+  if (enabled && !user) return null
 
   return (
     <div className="canals-page">
