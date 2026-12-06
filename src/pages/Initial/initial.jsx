@@ -439,7 +439,7 @@ export default function InitialPage() {
           <span>
             © {new Date().getFullYear()} TV de Tubo. Revivendo classicos da TV.
           </span>
-          <span>Projeto de streaming nostalgico.</span>
+          <span>Projeto de streaming nostalgico para testar.</span>
         </div>
       </footer>
     </div>
