@@ -11,7 +11,7 @@ const features = [
     tag: 'MULTIPLOS CANAIS',
     title: 'Troque de canal quando quiser',
     description:
-      'Acesse diversos canais temáticos com programações dos anos 80 e 90. Filmes clássicos, desenhos inesquecíveis e séries que marcaram gerações.',
+      'Acesse diversos canais temÁticos com programações dos anos 80 e 90. Filmes clássicos, desenhos inesquecíveis e séries que marcaram gerações.',
   },
   {
     number: '02',
@@ -24,21 +24,21 @@ const features = [
   {
     number: '03',
     icon: '⏰',
-    tag: 'GRADES HORÁRIAS',
+    tag: 'GRADES HORARIAS',
     title: 'Consulte o que vem a seguir',
     description:
-      'Veja a grade completa de cada canal, descubra o que está passando agora  para nao perder nada.',
+      'Veja a grade completa de cada canal, descubra o que está passando agora e reserve seus programas favoritos para nao perder nada.',
   },
 ]
 
 const channels = [
   {
-    name: 'CARTOON CLASSICO',
+    name: 'CARTOON CLÁSSICO',
     emoji: '🎨',
     highlight: 'Desenhos: He-Man, Thundercats, Transformers',
   },
   {
-    name: 'AVENTURA & FICCAO',
+    name: 'AVENTURA & FICÇÃO',
     emoji: '🚀',
     highlight: 'Séries: Jornada nas Estrelas, Arquivo X',
   },
@@ -48,9 +48,9 @@ const channels = [
     highlight: 'Clássicos: Rainha Margot, Titanic',
   },
   {
-    name: 'COMÉDIA & HUMOR',
+    name: 'COMEDIA & HUMOR',
     emoji: '😂',
-    highlight: 'Classicos: Hanna Barbera',
+    highlight: 'Clássicos: Os Flinstones',
   },
 ]
 
@@ -115,13 +115,13 @@ export default function InitialPage() {
               </h1>
 
               <p className="hero__description">
-                TV de Tubo é uma plataforma de TV digital que traz de volta aquela sensação nostalgica de ligar a televisão sem saber o que vai passar. Multiplos canais, programação 24 horas, e aquele conforto de rever seus desenhos, filmes e series favoritos.
+                TV de TUBO é uma plataforma de TV digital que traz de volta aquela sensação nostalgica de ligar a televisão sem saber o que vai passar. Multiplos canais, programação 24 horas, e aquele conforto de rever seus desenhos, filmes e séries favoritos.
               </p>
 
               <div className="hero__actions">
                 <AuthAction type="sign-up">
                   <button className="button button--primary button--large">
-                    Comecara assistir <span>↗</span>
+                    Começar a assistir <span>↗</span>
                   </button>
                 </AuthAction>
 
@@ -164,7 +164,7 @@ export default function InitialPage() {
                   <div className="program-icon">🎨</div>
                   <div className="program-info">
                     <strong>He-Man e os Mestres do Universo</strong>
-                    <span>Classico - Temporada 2 - Episodio 15</span>
+                    <span>Clássico - Temporada 2 - Episodio 15</span>
                   </div>
                 </div>
 
@@ -177,7 +177,7 @@ export default function InitialPage() {
                 <div className="program-actions">
                   <span>▶ Assistir Agora</span>
                   <span>+ Adicionar aos Favoritos</span>
-                  <span>📅 Próximas Exibições/span>
+                  <span>📅 Proximas Exibições</span>
                 </div>
               </article>
 
@@ -196,7 +196,7 @@ export default function InitialPage() {
               </article>
 
               <div className="preview-bottom">
-                <span>PRÓXIMOS PROGRAMAS</span>
+                <span>PROXIMOS PROGRAMAS</span>
                 <span className="preview-bars">
                   <i /><i /><i /><i /><i /><i /><i />
                 </span>
@@ -225,11 +225,11 @@ export default function InitialPage() {
             <div className="intro-content">
               <h2>
                 Lembrada aquela sensacao de ligar a TV?{' '}
-                <span>Agora em forma analógica.</span>
+                <span>Agora em forma de streaming.</span>
               </h2>
 
               <p>
-                TV de Tubo recria a magia daqueles tempos em que você ligava a TV e não sabia exatamente o que ia encontrar. Com multiplos canais temáticos, programação contínua 24 horas e uma grade que muda a cada momento, você nunca sabe qual será seu próximo descobrimento. TV de verdade, mas no seu tempo.
+                TV de TUBO recria a magia daqueles tempos em que voce ligava a TV e nao sabia exatamente o que ia encontrar. Com multiplos canais tematicos, programacao continua 24 horas e uma grade que muda a cada momento, voce nunca sabe qual sera seu proximo descobrimento. E TV de verdade, mas no seu tempo.
               </p>
             </div>
           </div>
@@ -253,7 +253,7 @@ export default function InitialPage() {
               </div>
 
               <p>
-                TV de Tubo oferece tudo que você precisa para reviver aquela magia da TV clássica, mas com a flexibilidade moderna.
+                TV de TUBO oferece tudo que você precisa para reviver aquela magia da TV clássica, mas com a flexibilidade do streaming moderno.
               </p>
             </div>
 
@@ -297,7 +297,7 @@ export default function InitialPage() {
               </h2>
 
               <p>
-                De desenhos animados clássicos a séries de ficção científica, filmes de ação e dramas inesquecíveis. Todos os seus favoritos dos anos 80 e 90 em um so lugar, com programação contínua que nunca para.
+                De desenhos animados clássicos a series de ficção científica, filmes de ação e dramas inesqueciveis. Todos os seus favoritos dos anos 80 e 90 em um so lugar, com programação contínua que nunca para.
               </p>
 
               <AuthAction type="sign-up">
@@ -311,7 +311,7 @@ export default function InitialPage() {
               <div className="community-visual__header">
                 <span>GRADE DE CANAIS</span>
                 <span className="community-status">
-                  <i /> DISPONIVEL
+                  <i /> DISPONÍVEL
                 </span>
               </div>
 
@@ -335,7 +335,7 @@ export default function InitialPage() {
             <div className="ratings-art">
               <div className="rating-sheet">
                 <span className="rating-sheet__eyebrow">
-                  CLÁSSICO AGORA
+                  CLASSICO AGORA
                 </span>
 
                 <div className="rating-sheet__title">
@@ -382,7 +382,7 @@ export default function InitialPage() {
               <ul className="check-list">
                 <li><span>✓</span> Acervo completo dos anos 80 e 90</li>
                 <li><span>✓</span> Programação 24 horas sem parar</li>
-                <li><span>✓</span> Multiplos canais tematicos</li>
+                <li><span>✓</span> Múltiplos canais temáticos</li>
               </ul>
             </div>
           </div>
@@ -397,21 +397,21 @@ export default function InitialPage() {
             <h2>
               A TV dos seus melhores momentos
               <br />
-              <span>esta aqui esperando por você.</span>
+              <span>está aqui esperando por você.</span>
             </h2>
 
             <p>
-              Crie sua conta gratuitamente e mergulhe em uma experiencia nostalgica que resgata toda a magia da TV dos anos 80 e 90.
+              Crie sua conta gratuitamente e mergulhe em uma experiência nostalgica que resgata toda a magia da TV dos anos 80 e 90.
             </p>
 
             <AuthAction type="sign-up">
               <button className="button button--light button--large">
-                Comecara agora <span>↗</span>
+                Começar agora <span>↗</span>
               </button>
             </AuthAction>
           </div>
 
-          <div className="final-cta__graphic">TV DE TUBO</div>
+          <div className="final-cta__graphic">TVTOON</div>
         </section>
       </main>
 
@@ -437,9 +437,9 @@ export default function InitialPage() {
 
         <div className="container site-footer__bottom">
           <span>
-            © {new Date().getFullYear()} TV de Tubo. Revivendo classicos da TV.
+            © {new Date().getFullYear()} TV De Tubo. Revivendo clássicos da TV.
           </span>
-          <span>Projeto de streaming nostalgico para testar.</span>
+          <span>Projeto de streaming nostalgico.</span>
         </div>
       </footer>
     </div>
