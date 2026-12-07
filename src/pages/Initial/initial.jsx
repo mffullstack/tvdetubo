@@ -8,10 +8,10 @@ const features = [
   {
     number: '01',
     icon: '📺',
-    tag: 'MULTIPLOS CANAIS',
+    tag: 'MÚLTIPLOS CANAIS',
     title: 'Troque de canal quando quiser',
     description:
-      'Acesse diversos canais temÁticos com programações dos anos 80 e 90. Filmes clássicos, desenhos inesquecíveis e séries que marcaram gerações.',
+      'Acesse diversos canais temáticos com atrações dos anos 80 e 90: filmes clássicos, desenhos inesquecíveis e séries que marcaram gerações.',
   },
   {
     number: '02',
@@ -19,15 +19,15 @@ const features = [
     tag: 'PROGRAMAÇÃO 24H',
     title: 'TV ligada o tempo todo',
     description:
-      'Como uma TV de verdade, a programação passa continuamente. Escolha que horário deseja assistir e veja o que esta passando naquele momento.',
+      'Como em uma TV de verdade, a programação segue continuamente. Escolha o horário em que deseja assistir e confira o que está passando naquele momento.',
   },
   {
     number: '03',
     icon: '⏰',
-    tag: 'GRADES HORARIAS',
+    tag: 'GRADES HORÁRIAS',
     title: 'Consulte o que vem a seguir',
     description:
-      'Veja a grade completa de cada canal, descubra o que está passando agora e reserve seus programas favoritos para nao perder nada.',
+      'Veja a grade completa de cada canal, descubra o que está passando agora e reserve seus programas favoritos para não perder nada.',
   },
 ]
 
@@ -48,9 +48,9 @@ const channels = [
     highlight: 'Clássicos: Rainha Margot, Titanic',
   },
   {
-    name: 'COMEDIA & HUMOR',
+    name: 'COMÉDIA & HUMOR',
     emoji: '😂',
-    highlight: 'Clássicos: Os Flinstones',
+    highlight: 'Clássicos: Os Flintstones',
   },
 ]
 
@@ -91,7 +91,7 @@ export default function InitialPage() {
 
             <AuthAction type="sign-up">
               <button className="button button--primary button--header">
-                Comecara assistir
+                Começar a assistir
               </button>
             </AuthAction>
           </div>
@@ -110,12 +110,15 @@ export default function InitialPage() {
               </div>
 
               <h1>
-                Ligue a TV e viaje nos{' '}
+                Ligue a TV e viaje pelos{' '}
                 <span>anos 80 e 90.</span>
               </h1>
 
               <p className="hero__description">
-                TV de TUBO é uma plataforma de TV digital que traz de volta aquela sensação nostalgica de ligar a televisão sem saber o que vai passar. Multiplos canais, programação 24 horas, e aquele conforto de rever seus desenhos, filmes e séries favoritos.
+                TV de Tubo é uma plataforma de TV digital que traz de volta a
+                sensação nostálgica de ligar a televisão sem saber o que vai
+                passar. Com vários canais e programação contínua, você pode
+                rever seus desenhos, filmes e séries favoritos a qualquer hora.
               </p>
 
               <div className="hero__actions">
@@ -135,7 +138,7 @@ export default function InitialPage() {
 
               <div className="hero__note">
                 <span>●</span>
-                24 horas ao vivo, sempre passando algo novo.
+                24 horas por dia, sempre com algo novo no ar.
               </div>
             </div>
 
@@ -153,7 +156,7 @@ export default function InitialPage() {
               <div className="preview-heading">
                 <div>
                   <span className="preview-kicker">AGORA NA TV</span>
-                  <h2>Cartoon Classico</h2>
+                  <h2>Cartoon Clássico</h2>
                 </div>
 
                 <span className="preview-filter">19:30 - 20:00</span>
@@ -164,20 +167,22 @@ export default function InitialPage() {
                   <div className="program-icon">🎨</div>
                   <div className="program-info">
                     <strong>He-Man e os Mestres do Universo</strong>
-                    <span>Clássico - Temporada 2 - Episodio 15</span>
+                    <span>Clássico · Temporada 2 · Episódio 15</span>
                   </div>
                 </div>
 
                 <p className="program-desc">
-                  Skeletor planeja seu maior ataque a Eternia. He-Man e Battle Cat devem reunir todos os aliados para defender o reino.
+                  Skeletor planeja seu maior ataque a Eternia. He-Man e o Gato
+                  Guerreiro precisam reunir todos os aliados para defender o
+                  reino.
                 </p>
 
-                <div className="program-tags">#80s #Desenho #Ficcao</div>
+                <div className="program-tags">#Anos80 #Desenho #Ficção</div>
 
                 <div className="program-actions">
                   <span>▶ Assistir Agora</span>
                   <span>+ Adicionar aos Favoritos</span>
-                  <span>📅 Proximas Exibições</span>
+                  <span>📅 Próximas exibições</span>
                 </div>
               </article>
 
@@ -186,17 +191,18 @@ export default function InitialPage() {
                   <div className="program-icon">⚡</div>
                   <div className="program-info">
                     <strong>ThunderCats</strong>
-                    <span>Próximo - 20:00</span>
+                    <span>A seguir · 20h</span>
                   </div>
                 </div>
 
                 <p className="program-desc">
-                  Nos voltamos! Reviva as aventuras dos guerreiros felinos no planeta Terceira Terra.
+                  As aventuras estão de volta! Reviva a jornada dos guerreiros
+                  felinos no planeta Terceira Terra.
                 </p>
               </article>
 
               <div className="preview-bottom">
-                <span>PROXIMOS PROGRAMAS</span>
+                <span>PRÓXIMOS PROGRAMAS</span>
                 <span className="preview-bars">
                   <i /><i /><i /><i /><i /><i /><i />
                 </span>
@@ -225,11 +231,15 @@ export default function InitialPage() {
             <div className="intro-content">
               <h2>
                 Lembra daquela sensação de ligar a TV?{' '}
-                <span>Agora em forma de streaming.</span>
+                <span>Ela voltou, agora em versão digital.</span>
               </h2>
 
               <p>
-                TV de TUBO recria a magia daqueles tempos em que voce ligava a TV e nao sabia exatamente o que ia encontrar. Com multiplos canais tematicos, programacao continua 24 horas e uma grade que muda a cada momento, voce nunca sabe qual sera seu proximo descobrimento. E TV de verdade, mas no seu tempo.
+                A TV de Tubo recria a magia daqueles tempos em que você ligava a
+                TV sem saber exatamente o que encontraria. Com vários canais
+                temáticos, programação ininterrupta e uma grade sempre em
+                movimento, você nunca sabe o que vem a seguir. É TV de verdade,
+                no seu tempo.
               </p>
             </div>
           </div>
@@ -253,7 +263,8 @@ export default function InitialPage() {
               </div>
 
               <p>
-                TV de TUBO oferece tudo que você precisa para reviver aquela magia da TV clássica, mas com a flexibilidade do streaming moderno.
+                A TV de Tubo oferece tudo de que você precisa para reviver a
+                magia da TV clássica, com a flexibilidade do streaming moderno.
               </p>
             </div>
 
@@ -292,12 +303,15 @@ export default function InitialPage() {
               </div>
 
               <h2>
-                Diversos canais tematicos.{' '}
-                <span>Algo para cada gosto.</span>
+                Diversos canais temáticos.{' '}
+                <span>Há opções para todos os gostos.</span>
               </h2>
 
               <p>
-                De desenhos animados clássicos a series de ficção científica, filmes de ação e dramas inesqueciveis. Todos os seus favoritos dos anos 80 e 90 em um so lugar, com programação contínua que nunca para.
+                De desenhos animados clássicos a séries de ficção científica,
+                passando por filmes de ação e dramas inesquecíveis. Reveja seus
+                programas favoritos dos anos 80 e 90 em um só lugar, com
+                programação contínua que nunca para.
               </p>
 
               <AuthAction type="sign-up">
@@ -335,11 +349,11 @@ export default function InitialPage() {
             <div className="ratings-art">
               <div className="rating-sheet">
                 <span className="rating-sheet__eyebrow">
-                  CLASSICO AGORA
+                  CLÁSSICO EM EXIBIÇÃO
                 </span>
 
                 <div className="rating-sheet__title">
-                  OS FLINSTONES
+                  OS FLINTSTONES
                   <br />
                   TEMPORADA 1
                 </div>
@@ -356,7 +370,7 @@ export default function InitialPage() {
 
                 <div className="rating-sheet__meta">
                   <span>NOSTALGIA PURA</span>
-                  <span>90s - COMÉDIA</span>
+                  <span>ANOS 90 · COMÉDIA</span>
                 </div>
               </div>
 
@@ -372,11 +386,13 @@ export default function InitialPage() {
 
               <h2>
                 Mais do que um streaming.{' '}
-                <span>Uma capsula do tempo.</span>
+                <span>Uma cápsula do tempo.</span>
               </h2>
 
               <p>
-                Reviva seus programas favoritos com qualidade digital. De He-Man a Arquivo X, de Rainha Margot a Jornada nas Estrelas. Todos os clássicos que marcaram gerações, agora com um clique.
+                Reviva, com qualidade digital, os programas que marcaram
+                gerações — de He-Man a Arquivo X, de Rainha Margot a Jornada nas
+                Estrelas. Tudo isso está a um clique de distância.
               </p>
 
               <ul className="check-list">
@@ -401,7 +417,8 @@ export default function InitialPage() {
             </h2>
 
             <p>
-              Crie sua conta gratuitamente e mergulhe em uma experiência nostalgica que resgata toda a magia da TV dos anos 80 e 90.
+              Crie sua conta gratuitamente e mergulhe em uma experiência
+              nostálgica que resgata toda a magia da TV dos anos 80 e 90.
             </p>
 
             <AuthAction type="sign-up">
@@ -423,7 +440,8 @@ export default function InitialPage() {
             </a>
 
             <p>
-              Reviva a magia da TV analÓgica em era digital. Programação 24 horas, filmes e séries clássicas dos anos 80 e 90.
+              Reviva a magia da TV analógica na era digital. Programação 24
+              horas por dia, com filmes e séries clássicas dos anos 80 e 90.
             </p>
           </div>
 
@@ -437,9 +455,9 @@ export default function InitialPage() {
 
         <div className="container site-footer__bottom">
           <span>
-            © {new Date().getFullYear()} TV De Tubo. Revivendo clássicos da TV.
+            © {new Date().getFullYear()} TV de Tubo. Revivendo os clássicos da TV.
           </span>
-          <span>Projeto de streaming nostalgico.</span>
+          <span>Uma experiência de streaming nostálgica.</span>
         </div>
       </footer>
     </div>
