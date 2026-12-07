@@ -224,7 +224,7 @@ export default function InitialPage() {
 
             <div className="intro-content">
               <h2>
-                Lembrada aquela sensacao de ligar a TV?{' '}
+                Lembra daquela sensação de ligar a TV?{' '}
                 <span>Agora em forma de streaming.</span>
               </h2>
 
