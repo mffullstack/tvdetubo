@@ -197,6 +197,10 @@ button {
   transform: translateY(0);
 }
 
+.canals-streaming-btn {
+  margin-top: 10px;
+}
+
 /* LOADING STATE */
 
 .canals-loading {

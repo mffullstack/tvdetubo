@@ -113,6 +113,12 @@ export default function CanalsPage() {
                 >
                   Assistir agora →
                 </button>
+                <button
+                  className="canal-btn canals-streaming-btn"
+                  onClick={() => navigate('/streaming')}
+                >
+                  Modo streaming →
+                </button>
               </div>
             ))}
           </div>
