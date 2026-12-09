@@ -1,27 +1,21 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuthentication } from '../../auth/auth'
 import './canals.css'
 
 export default function CanalsPage() {
-  const { user, isLoaded, enabled } = useAuthentication()
   const navigate = useNavigate()
   const [canaisData, setCanaisData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (enabled && isLoaded && !user) {
-      navigate('/', { replace: true })
-    }
-  }, [enabled, isLoaded, user, navigate])
-
-  useEffect(() => {
     const fetchCanals = async () => {
       try {
         setLoading(true)
         const apiUrl = import.meta.env.VITE_API_URL
-        const res = await fetch(`${apiUrl}/canais`)
+        if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
+
+        const res = await fetch(`${apiUrl.replace(/\/+$/, '')}/canais`)
 
         if (!res.ok) {
           throw new Error('Erro ao buscar canais')
@@ -40,12 +34,6 @@ export default function CanalsPage() {
 
     fetchCanals()
   }, [])
-
-  if (enabled && !isLoaded) {
-    return <div className="canals-loading">Carregando...</div>
-  }
-
-  if (enabled && !user) return null
 
   return (
     <div className="canals-page">

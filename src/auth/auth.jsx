@@ -57,6 +57,10 @@ export function useAuthentication() {
   return useContext(AuthContext)
 }
 
+export function isAdminUser(user) {
+  return user?.publicMetadata?.role === 'admin'
+}
+
 export function AuthAction({ type, children }) {
   const { enabled } = useAuthentication()
   const navigate = useNavigate()
@@ -96,7 +100,7 @@ export function AuthControls() {
   )
 }
 
-export function AuthenticationPage({ type }) {
+export function AuthenticationPage({ type, redirectUrl }) {
   const { enabled } = useAuthentication()
 
   if (!enabled) return <Navigate to="/canais" replace />
@@ -111,7 +115,10 @@ export function AuthenticationPage({ type }) {
       <div className={`${className}-wrapper`}>
         <h1>{title}</h1>
         <div className={`${className}-form`}>
-          <Component />
+          <Component
+            forceRedirectUrl={isSignIn ? redirectUrl : undefined}
+            fallbackRedirectUrl={isSignIn ? redirectUrl : undefined}
+          />
         </div>
       </div>
     </div>

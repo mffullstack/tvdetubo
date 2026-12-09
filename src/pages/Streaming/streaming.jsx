@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuthentication } from '../../auth/auth'
 import './streaming.css'
 
 function getVideosFromResponse(payload) {
@@ -53,7 +52,6 @@ function formatDuration(duration) {
 }
 
 export default function StreamingPage() {
-  const { user, isLoaded, enabled } = useAuthentication()
   const navigate = useNavigate()
   const playerRef = useRef(null)
   const [videos, setVideos] = useState([])
@@ -61,12 +59,6 @@ export default function StreamingPage() {
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-
-  useEffect(() => {
-    if (enabled && isLoaded && !user) {
-      navigate('/', { replace: true })
-    }
-  }, [enabled, isLoaded, user, navigate])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -109,12 +101,6 @@ export default function StreamingPage() {
     setSelectedVideo(video)
     playerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
-
-  if (enabled && !isLoaded) {
-    return <div className="streaming-loading">Carregando...</div>
-  }
-
-  if (enabled && !user) return null
 
   return (
     <div className="streaming-page">

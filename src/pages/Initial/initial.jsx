@@ -1,7 +1,5 @@
 
 import { useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
-import { AuthAction, useAuthentication } from '../../auth/auth'
 import './initial.css'
 
 const features = [
@@ -55,20 +53,7 @@ const channels = [
 ]
 
 export default function InitialPage() {
-  const { user, isLoaded, enabled } = useAuthentication()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    if (enabled && isLoaded && user) {
-      navigate('/canais', { replace: true })
-    }
-  }, [enabled, isLoaded, user, navigate])
-
-  if (enabled && !isLoaded) {
-    return <div className="initial-loading">Carregando...</div>
-  }
-
-  if (enabled && user) return null
 
   return (
     <div className="initial-page">
@@ -85,15 +70,18 @@ export default function InitialPage() {
           </nav>
 
           <div className="header-actions">
-            <AuthAction type="sign-in">
-              <button className="button button--text">Entrar</button>
-            </AuthAction>
-
-            <AuthAction type="sign-up">
-              <button className="button button--primary button--header">
-                Começar a assistir
-              </button>
-            </AuthAction>
+            <button
+              className="button button--text"
+              onClick={() => navigate('/canais')}
+            >
+              Entrar
+            </button>
+            <button
+              className="button button--primary button--header"
+              onClick={() => navigate('/canais')}
+            >
+              Começar a assistir
+            </button>
           </div>
         </div>
       </header>
@@ -122,11 +110,12 @@ export default function InitialPage() {
               </p>
 
               <div className="hero__actions">
-                <AuthAction type="sign-up">
-                  <button className="button button--primary button--large">
-                    Começar a assistir <span>↗</span>
-                  </button>
-                </AuthAction>
+                <button
+                  className="button button--primary button--large"
+                  onClick={() => navigate('/canais')}
+                >
+                  Começar a assistir <span>↗</span>
+                </button>
 
                 <a
                   className="button button--outline button--large"
@@ -314,11 +303,12 @@ export default function InitialPage() {
                 programação contínua que nunca para.
               </p>
 
-              <AuthAction type="sign-up">
-                <button className="button button--primary button--large">
-                  Explorar canais <span>↗</span>
-                </button>
-              </AuthAction>
+              <button
+                className="button button--primary button--large"
+                onClick={() => navigate('/canais')}
+              >
+                Explorar canais <span>↗</span>
+              </button>
             </div>
 
             <div className="community-visual">
@@ -421,11 +411,12 @@ export default function InitialPage() {
               nostálgica que resgata toda a magia da TV dos anos 80 e 90.
             </p>
 
-            <AuthAction type="sign-up">
-              <button className="button button--light button--large">
-                Começar agora <span>↗</span>
-              </button>
-            </AuthAction>
+            <button
+              className="button button--light button--large"
+              onClick={() => navigate('/canais')}
+            >
+              Começar agora <span>↗</span>
+            </button>
           </div>
 
           <div className="final-cta__graphic">TVTOON</div>

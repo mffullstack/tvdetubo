@@ -25,6 +25,26 @@
   align-items: center;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-admin-link {
+  padding: 0.6rem 1rem;
+  border: 1px solid #3d6e3f;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.header-admin-link:hover {
+  background: rgba(61, 110, 63, 0.2);
+}
+
 .btn-auth {
   background-color: #646cff;
   color: #fff;
