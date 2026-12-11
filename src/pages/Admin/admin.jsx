@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { isAdminUser, useAuthentication } from '../../auth/auth'
 import './admin.css'
@@ -77,10 +77,21 @@ function getChannels(payload) {
   return channels
 }
 
+function getChannelId(channel, index) {
+  return channel.id ?? channel.canal_id ?? channel._id ?? index + 1
+}
+
+function normalizeChannelId(channelId) {
+  const numericId = Number(channelId)
+  return Number.isInteger(numericId) ? numericId : channelId
+}
+
 export default function AdminPage() {
   const { user, isLoaded, enabled } = useAuthentication()
   const navigate = useNavigate()
   const [channels, setChannels] = useState([])
+  const [selectedChannelId, setSelectedChannelId] = useState(1)
+  const selectedChannelIdRef = useRef(selectedChannelId)
   const [programVideos, setProgramVideos] = useState([])
   const [onAir, setOnAir] = useState(null)
   const [refreshing, setRefreshing] = useState(false)
@@ -105,6 +116,10 @@ export default function AdminPage() {
   const [addError, setAddError] = useState(null)
   const [addSuccess, setAddSuccess] = useState(null)
 
+  useEffect(() => {
+    selectedChannelIdRef.current = selectedChannelId
+  }, [selectedChannelId])
+
   const loadStudioData = useCallback(async (signal) => {
     setRefreshing(true)
     try {
@@ -112,33 +127,36 @@ export default function AdminPage() {
       if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
       const baseUrl = apiUrl.replace(/\/+$/, '')
       const requestOptions = signal ? { signal } : {}
-      const [channelsResponse, videosResponse, onAirResponse] = await Promise.all([
+      const [channelsResponse, videosResponse] = await Promise.all([
         fetch(`${baseUrl}/canais`, requestOptions),
-        fetch(`${baseUrl}/canal/videos`, requestOptions),
-        fetch(`${baseUrl}/canal/agora`, requestOptions)
+        fetch(
+          `${baseUrl}/canais/${encodeURIComponent(selectedChannelId)}/videos`,
+          requestOptions
+        )
       ])
 
-      if (!channelsResponse.ok || !videosResponse.ok || !onAirResponse.ok) {
+      if (!channelsResponse.ok || !videosResponse.ok) {
         throw new Error('Não foi possível carregar os dados da programação.')
       }
 
-      const [channelsPayload, videosPayload, onAirPayload] = await Promise.all([
+      const [channelsPayload, videosPayload] = await Promise.all([
         channelsResponse.json(),
-        videosResponse.json(),
-        onAirResponse.json()
+        videosResponse.json()
       ])
       const channelsData = getChannels(channelsPayload)
       const videosData = getVideos(videosPayload)
-      const onAirData = getResponseData(onAirPayload)
+      const selectedChannel = channelsData.find((channel, index) =>
+        String(getChannelId(channel, index)) === String(selectedChannelId)
+      )
+
+      if (!selectedChannel) {
+        throw new Error('O canal selecionado não foi encontrado.')
+      }
 
       if (signal?.aborted) return false
       setChannels(channelsData)
       setProgramVideos(videosData)
-      const currentOnAir = onAirData.agora || onAirData.atual || onAirData
-      setOnAir({
-        ...currentOnAir,
-        proximo_video: onAirData.proximo_video ?? currentOnAir.proximo_video
-      })
+      setOnAir(selectedChannel.agora || null)
       setStudioError(null)
       return true
     } catch (error) {
@@ -149,7 +167,7 @@ export default function AdminPage() {
     } finally {
       if (!signal?.aborted) setRefreshing(false)
     }
-  }, [])
+  }, [selectedChannelId])
 
   useEffect(() => {
     if (!enabled || !isLoaded || !user || !isAdminUser(user)) return undefined
@@ -238,6 +256,7 @@ export default function AdminPage() {
 
   const handleYoutubeSubmit = async (event) => {
     event.preventDefault()
+    const extractionChannelId = selectedChannelId
     setExtracting(true)
     setExtractionError(null)
     setExtractedVideo(null)
@@ -266,7 +285,18 @@ export default function AdminPage() {
         throw new Error('A API retornou os dados do vídeo em um formato inválido.')
       }
 
-      setExtractedVideo({ titulo, youtubeId, duracao })
+      if (
+        String(selectedChannelIdRef.current) !== String(extractionChannelId)
+      ) {
+        return
+      }
+
+      setExtractedVideo({
+        titulo,
+        youtubeId,
+        duracao,
+        channelId: extractionChannelId
+      })
     } catch (error) {
       console.error('Erro ao extrair vídeo do YouTube:', error)
       setExtractionError(error.message || 'Ocorreu um erro ao extrair o vídeo.')
@@ -275,7 +305,21 @@ export default function AdminPage() {
     }
   }
 
-  const addVideo = async ({ titulo, youtubeId, duracao }) => {
+  const addVideo = async (video) => {
+    const {
+      titulo,
+      youtubeId,
+      duracao,
+      channelId = selectedChannelId
+    } = video
+    const targetChannelId = normalizeChannelId(channelId)
+
+    if (String(targetChannelId) !== String(selectedChannelId)) {
+      setAddError('Extraia o vídeo novamente no canal selecionado.')
+      setAddSuccess(null)
+      return false
+    }
+
     const durationInSeconds = Number(duracao)
     if (!titulo.trim() || !youtubeId.trim() || !Number.isInteger(durationInSeconds) || durationInSeconds <= 0) {
       setAddError('Informe título, ID do YouTube e duração válida em segundos.')
@@ -291,15 +335,19 @@ export default function AdminPage() {
       const apiUrl = import.meta.env.VITE_API_URL
       if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
 
-      const response = await fetch(`${apiUrl.replace(/\/+$/, '')}/canal/adicionar-video`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          titulo: titulo.trim(),
-          youtube_id: youtubeId.trim(),
-          duracao: durationInSeconds
-        })
-      })
+      const response = await fetch(
+        `${apiUrl.replace(/\/+$/, '')}/canal/adicionar-video`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            titulo: titulo.trim(),
+            youtube_id: youtubeId.trim(),
+            duracao: durationInSeconds,
+            canal_id: targetChannelId
+          })
+        }
+      )
       const payload = await response.json()
 
       if (!response.ok || payload?.sucesso === false) {
@@ -337,7 +385,7 @@ export default function AdminPage() {
       if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
 
       const response = await fetch(
-        `${apiUrl.replace(/\/+$/, '')}/canal/remover-video/${index}`,
+        `${apiUrl.replace(/\/+$/, '')}/canais/${encodeURIComponent(selectedChannelId)}/videos/${index}`,
         { method: 'DELETE' }
       )
       const responseText = await response.text()
@@ -376,7 +424,8 @@ export default function AdminPage() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             posicao_1: cursor + 1,
-            posicao_2: nextPosition + 1
+            posicao_2: nextPosition + 1,
+            canal_id: normalizeChannelId(selectedChannelId)
           })
         })
         const payload = await response.json()
@@ -442,7 +491,21 @@ export default function AdminPage() {
   const nextTitle = typeof nextVideo === 'string'
     ? nextVideo
     : nextVideo?.titulo || nextVideo?.video_atual || 'Próximo vídeo não informado'
-  const studioChannel = channels[0]
+  const studioChannel = channels.find((channel, index) =>
+    String(getChannelId(channel, index)) === String(selectedChannelId)
+  )
+
+  const handleChannelChange = (event) => {
+    setSelectedChannelId(event.target.value)
+    setProgramVideos([])
+    setOnAir(null)
+    setStudioError(null)
+    setStudioNotice(null)
+    setAddError(null)
+    setAddSuccess(null)
+    setExtractedVideo(null)
+    setExtractionError(null)
+  }
 
   return (
     <div className="admin-page">
@@ -452,6 +515,23 @@ export default function AdminPage() {
             <span className="admin-eyebrow">TV DE TUBO · CONTROLE MESTRE</span>
             <h1>Estúdio de programação</h1>
             <p>Monitore o canal e gerencie a grade de exibição.</p>
+            <label className="admin-channel-selector">
+              <span>CANAL</span>
+              <select
+                value={selectedChannelId}
+                onChange={handleChannelChange}
+                disabled={refreshing || channels.length === 0}
+              >
+                {channels.map((channel, index) => (
+                  <option
+                    key={getChannelId(channel, index)}
+                    value={getChannelId(channel, index)}
+                  >
+                    {channel.nome || `Canal ${index + 1}`}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
           <div className="admin-heading-actions">
             <button
@@ -486,7 +566,7 @@ export default function AdminPage() {
             <section className="admin-monitor" aria-label="Monitor de transmissão">
               <div className="admin-monitor-bar">
                 <span>MONITOR DE PROGRAMA</span>
-                <span>CH 01 · PREVIEW</span>
+                <span>CH {String(selectedChannelId).padStart(2, '0')} · PREVIEW</span>
               </div>
               <div className="admin-monitor-screen">
                 {onAir?.youtube_id ? (
