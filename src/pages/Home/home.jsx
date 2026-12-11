@@ -7,6 +7,7 @@ import './home.css'
 export default function Home() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
+  const channelId = searchParams.get('canalId')
 
   const [currentVideo, setCurrentVideo] = useState(null)
   const [proximoVideo, setProximoVideo] = useState(null)
@@ -17,6 +18,8 @@ export default function Home() {
   const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false)
 
   const timeoutRef = useRef(null)
+  const initialLoadRef = useRef(true)
+  const currentVideoRef = useRef(null)
   const iframeRef = useRef(null)
   const playerContainerRef = useRef(null)
   const videoCarregadoRef = useRef(null)
@@ -24,46 +27,104 @@ export default function Home() {
   // Buscar informações de sincronização
   const syncPlayer = async () => {
     try {
-      setLoading(true)
-
-      const apiUrl = import.meta.env.VITE_API_URL
-      const resAgora = await fetch(`${apiUrl}/canal/agora`)
-      const resVideos = await fetch(`${apiUrl}/canal/videos`)
-
-      if (!resAgora.ok || !resVideos.ok) {
-        throw new Error('Erro ao buscar vídeos')
+      if (initialLoadRef.current) {
+        setLoading(true)
       }
 
-      const dataAgora = await resAgora.json()
-      const dataVideos = await resVideos.json()
+      const apiUrl = import.meta.env.VITE_API_URL
+      if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
+
+      const baseUrl = apiUrl.replace(/\/+$/, '')
+      let dataAgora
+      let videos = []
+
+      if (channelId) {
+        const channelResponse = await fetch(`${baseUrl}/canais`)
+
+        if (!channelResponse.ok) {
+          throw new Error('Erro ao buscar o canal selecionado')
+        }
+
+        const channelPayload = await channelResponse.json()
+        const channels = Array.isArray(channelPayload)
+          ? channelPayload
+          : Array.isArray(channelPayload?.dados)
+            ? channelPayload.dados
+            : Array.isArray(channelPayload?.canais)
+              ? channelPayload.canais
+              : null
+
+        if (!channels) {
+          throw new Error('A resposta da API não contém uma lista de canais')
+        }
+
+        const channel = channels.find((item, index) => {
+          const itemId = item.id ?? item.canal_id ?? item._id ?? index + 1
+          return String(itemId) === String(channelId)
+        })
+
+        if (!channel) {
+          throw new Error('O canal selecionado não foi encontrado')
+        }
+
+        dataAgora = channel?.agora
+        videos = Array.isArray(channel?.videos)
+          ? channel.videos
+          : []
+      } else {
+        const resAgora = await fetch(`${baseUrl}/canal/agora`)
+        const resVideos = await fetch(`${baseUrl}/canal/videos`)
+
+        if (!resAgora.ok || !resVideos.ok) {
+          throw new Error('Erro ao buscar vídeos')
+        }
+
+        dataAgora = await resAgora.json()
+        const dataVideos = await resVideos.json()
+        videos = dataVideos.videos
+      }
+
+      if (!dataAgora?.youtube_id) {
+        throw new Error('Este canal não possui vídeos disponíveis.')
+      }
 
       // Buscar a duração do vídeo atual na lista de vídeos
-      const videoAtual = dataVideos.videos.find(
+      const videoAtual = videos.find(
         (v) => v.youtube_id === dataAgora.youtube_id
       )
 
       const videoComDuracao = {
         ...dataAgora,
-        duracao: videoAtual?.duracao || 0
+        video_atual: dataAgora.video_atual || dataAgora.titulo,
+        duracao: dataAgora.duracao || videoAtual?.duracao || 0
       }
 
       // Só atualizar o estado se o vídeo mudou
-      if (currentVideo?.youtube_id !== dataAgora.youtube_id) {
+      if (currentVideoRef.current?.youtube_id !== dataAgora.youtube_id) {
+        currentVideoRef.current = videoComDuracao
         setCurrentVideo(videoComDuracao)
         setProximoVideo(dataAgora.proximo_video)
       }
       setError(null)
 
       // Calcular quanto falta para o próximo vídeo
+      const duration = Number(videoComDuracao.duracao)
+      const elapsed = Number(dataAgora.segundo_atual)
       const duracaoRestante =
-        (videoComDuracao.duracao || 0) - dataAgora.segundo_atual
+        Number.isFinite(duration) && duration > 0 && Number.isFinite(elapsed)
+          ? duration - elapsed
+          : null
 
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current)
       }
 
       // Se o vídeo terminou
-      if (duracaoRestante <= 0) {
+      if (duracaoRestante === null) {
+        timeoutRef.current = setTimeout(() => {
+          syncPlayer()
+        }, 30000)
+      } else if (duracaoRestante <= 0) {
         timeoutRef.current = setTimeout(() => {
           syncPlayer()
         }, 3000)
@@ -85,6 +146,7 @@ export default function Home() {
       timeoutRef.current = setTimeout(syncPlayer, 10000)
 
     } finally {
+      initialLoadRef.current = false
       setLoading(false)
     }
   }
@@ -269,9 +331,8 @@ export default function Home() {
               <div className="tv-screen">
                 <iframe
                   ref={iframeRef}
-                  key={currentVideo.youtube_id}
                   className="tv-video"
-                  src={`https://www.youtube.com/embed/${currentVideo.youtube_id}?autoplay=${tvLigada ? 1 : 0}&mute=0&controls=0&rel=0&fs=0&cc_load_policy=0&start=${currentVideo.segundo_atual}`}
+                  src={`https://www.youtube.com/embed/${currentVideo.youtube_id}?autoplay=${tvLigada ? 1 : 0}&mute=0&controls=0&rel=0&fs=0&cc_load_policy=0&start=${Math.max(0, Math.floor(Number(currentVideo.segundo_atual) || 0))}`}
                   title="TV"
                   frameBorder="0"
                   allow="autoplay; encrypted-media; picture-in-picture"
