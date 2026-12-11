@@ -1,22 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import './streaming.css'
 
 function getVideosFromResponse(payload) {
-  if (!payload || typeof payload !== 'object') {
+  if (!payload || (typeof payload !== 'object' && !Array.isArray(payload))) {
     throw new Error('Formato de resposta inválido')
   }
 
-  if (payload.sucesso === false) {
+  if (!Array.isArray(payload) && payload.sucesso === false) {
     throw new Error(payload.mensagem || 'Não foi possível carregar os vídeos')
   }
 
-  const records = Array.isArray(payload.dados)
-    ? payload.dados
+  const channel = Array.isArray(payload)
+    ? payload
     : payload.dados && typeof payload.dados === 'object'
+      ? payload.dados
+      : payload
+
+  const records = Array.isArray(payload)
+    ? payload
+    : Array.isArray(payload.dados)
+    ? payload.dados
+    : payload.dados && typeof payload.dados === 'object' && payload.dados.youtube_id
       ? [payload.dados]
-      : Array.isArray(payload.videos)
-        ? payload.videos
+      : Array.isArray(channel.videos)
+        ? channel.videos
         : null
 
   if (!records) {
@@ -53,6 +61,8 @@ function formatDuration(duration) {
 
 export default function StreamingPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const channelId = searchParams.get('canalId')
   const playerRef = useRef(null)
   const [videos, setVideos] = useState([])
   const [selectedVideo, setSelectedVideo] = useState(null)
@@ -69,12 +79,16 @@ export default function StreamingPage() {
         const apiUrl = import.meta.env.VITE_API_URL
         if (!apiUrl) throw new Error('VITE_API_URL não está configurada')
 
-        const response = await fetch(`${apiUrl}/canal/videos`, {
+        const baseUrl = apiUrl.replace(/\/+$/, '')
+        const endpoint = channelId
+          ? `${baseUrl}/canais/${encodeURIComponent(channelId)}/videos`
+          : `${baseUrl}/canal/videos`
+        const response = await fetch(endpoint, {
           signal: controller.signal
         })
 
         if (!response.ok) {
-          throw new Error('Erro ao buscar vídeos')
+          throw new Error('Erro ao buscar os vídeos do canal selecionado')
         }
 
         const payload = await response.json()
@@ -91,7 +105,7 @@ export default function StreamingPage() {
 
     fetchVideos()
     return () => controller.abort()
-  }, [])
+  }, [channelId])
 
   const filteredVideos = videos.filter((video) =>
     video.titulo.toLocaleLowerCase('pt-BR').includes(search.toLocaleLowerCase('pt-BR'))
@@ -112,7 +126,15 @@ export default function StreamingPage() {
           </div>
           <div className="streaming-navigation">
             <button onClick={() => navigate('/canais')}>← Canais</button>
-            <button onClick={() => navigate('/home?autoplay=true')}>
+            <button
+              onClick={() =>
+                navigate(
+                  channelId
+                    ? `/home?autoplay=true&canalId=${encodeURIComponent(channelId)}`
+                    : '/home?autoplay=true'
+                )
+              }
+            >
               TV ao vivo
             </button>
           </div>
