@@ -2,11 +2,26 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './canals.css'
 
+function formatChannelTime(agora) {
+  const elapsedSeconds = Number(agora.segundo_atual)
+  const durationSeconds = Number(agora.duracao)
+
+  if (!Number.isFinite(elapsedSeconds)) return ''
+
+  const elapsed = `${Math.floor(elapsedSeconds / 60)}min`
+  if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) {
+    return elapsed
+  }
+
+  return `${elapsed} de ${Math.floor(durationSeconds / 60)}min`
+}
+
 export default function CanalsPage() {
   const navigate = useNavigate()
   const [canaisData, setCanaisData] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [channelMessage, setChannelMessage] = useState(null)
 
   useEffect(() => {
     const fetchCanals = async () => {
@@ -22,7 +37,11 @@ export default function CanalsPage() {
         }
 
         const data = await res.json()
-        setCanaisData([data])
+        if (!Array.isArray(data)) {
+          throw new Error('A resposta da API não contém uma lista de canais')
+        }
+
+        setCanaisData(data)
         setError(null)
       } catch (err) {
         console.error('Erro:', err)
@@ -34,6 +53,20 @@ export default function CanalsPage() {
 
     fetchCanals()
   }, [])
+
+  const handleChannelClick = (canal, destination, channelId) => {
+    if (!canal.agora?.youtube_id) {
+      setChannelMessage({
+        channelName: canal.nome,
+        message: 'Este canal ainda não possui vídeos disponíveis.'
+      })
+      return
+    }
+
+    setChannelMessage(null)
+    const separator = destination.includes('?') ? '&' : '?'
+    navigate(`${destination}${separator}canalId=${encodeURIComponent(channelId)}`)
+  }
 
   return (
     <div className="canals-page">
@@ -63,7 +96,7 @@ export default function CanalsPage() {
         {/* Grid de Canais */}
         {!loading && !error && canaisData.length > 0 && (
           <div className="canals-grid">
-            {canaisData.map((canal) => (
+            {canaisData.map((canal, index) => (
               <div key={canal.nome} className="canal-card">
                 <div className="canal-card-header">
                   <div className="canal-emoji">📺</div>
@@ -81,7 +114,7 @@ export default function CanalsPage() {
                       <div className="canal-info">
                         <strong>{canal.agora.titulo}</strong>
                         <span className="canal-time">
-                          {Math.floor(canal.agora.segundo_atual / 60)}min de {Math.floor(canal.agora.duracao / 60)}min
+                          {formatChannelTime(canal.agora)}
                         </span>
                       </div>
                     </div>
@@ -95,15 +128,33 @@ export default function CanalsPage() {
                   </>
                 )}
 
+                {channelMessage?.channelName === canal.nome && (
+                  <p className="canal-empty-message" role="alert">
+                    {channelMessage.message}
+                  </p>
+                )}
+
                 <button
                   className="canal-btn"
-                  onClick={() => navigate('/home?autoplay=true')}
+                  onClick={() =>
+                    handleChannelClick(
+                      canal,
+                      '/home?autoplay=true',
+                      canal.id ?? canal.canal_id ?? canal._id ?? index + 1
+                    )
+                  }
                 >
                   Assistir agora →
                 </button>
                 <button
                   className="canal-btn canals-streaming-btn"
-                  onClick={() => navigate('/streaming')}
+                  onClick={() =>
+                    handleChannelClick(
+                      canal,
+                      '/streaming',
+                      canal.id ?? canal.canal_id ?? canal._id ?? index + 1
+                    )
+                  }
                 >
                   Modo streaming →
                 </button>

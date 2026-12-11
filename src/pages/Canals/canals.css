@@ -172,6 +172,17 @@ button {
   color: var(--text-secondary);
 }
 
+.canal-empty-message {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  border-radius: 8px;
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff9f9f;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
 /* CANAL BUTTON */
 
 .canal-btn {
